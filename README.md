@@ -108,6 +108,40 @@ const { object } = await generateObject({
 console.log(object);
 ```
 
+## Remote Provider (Bun Server)
+
+The remote provider streams Codex JSONL over HTTP so you can run Codex on a server while keeping the same AI SDK interface.
+
+Client usage:
+
+```js
+import { codexRemote, CodexRemoteClient } from 'ai-sdk-provider-codex-cli/remote';
+
+const client = new CodexRemoteClient({
+  baseUrl: 'https://codex-remote.internal',
+  apiKey: process.env.CODEX_REMOTE_API_KEY,
+});
+
+const { workspaceId } = await client.createWorkspace({ repo: 'org/repo', ref: 'main' });
+
+const model = codexRemote('gpt-5.2-codex', {
+  baseUrl: 'https://codex-remote.internal',
+  apiKey: process.env.CODEX_REMOTE_API_KEY,
+  workspaceId,
+  approvalMode: 'on-failure',
+  sandboxMode: 'workspace-write',
+});
+```
+
+Server (Bun):
+
+```bash
+cd server
+CODEX_REMOTE_API_KEY=... \
+CODEX_REMOTE_DATA_DIR=./.codex-remote-data \
+bun run src/index.ts
+```
+
 ## Features
 
 - AI SDK v6 compatible (LanguageModelV3)
